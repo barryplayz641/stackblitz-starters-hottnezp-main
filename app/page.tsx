@@ -1,4 +1,4 @@
-  'use client';
+'use client';
 
 import { useEffect, useMemo, useState } from 'react';
 
@@ -13,6 +13,9 @@ type Product = {
   competitionScore: number;
   trendScore: number;
   source: 'Sample data';
+  imageUrl?: string;
+  productUrl?: string;
+  priceRange?: string;
 };
 
 const PRODUCTS: Product[] = [
@@ -28,6 +31,84 @@ const PRODUCTS: Product[] = [
   { id: 'bottle', name: 'Insulated Water Bottle', category: 'Sports', description: 'Reusable bottle for daily hydration.', supplierCost: 8, suggestedPrice: 25.99, demandScore: 84, competitionScore: 79, trendScore: 81, source: 'Sample data' },
   { id: 'backpack', name: 'Travel Backpack', category: 'Fashion', description: 'Everyday bag with travel-friendly storage.', supplierCost: 16, suggestedPrice: 44.99, demandScore: 76, competitionScore: 66, trendScore: 71, source: 'Sample data' },
   { id: 'plantpot', name: 'Self-Watering Planter', category: 'Home & Kitchen', description: 'Planter designed to simplify plant care.', supplierCost: 7, suggestedPrice: 23.99, demandScore: 65, competitionScore: 43, trendScore: 68, source: 'Sample data' },
+
+  // ORGANIC CATEGORY
+  // The retail ranges below are manufacturer-listed reference prices, not confirmed dropshipping costs.
+  {
+    id: 'organic-matcha-moringa-mask',
+    name: 'Matcha Tea & Moringa Face Mask',
+    category: 'Organic',
+    description: 'Made Simple dry face mask for oily skin. Official retail range: $6–$28 USD. Supplier cost and fulfilment price still need confirmation.',
+    supplierCost: 0,
+    suggestedPrice: 0,
+    demandScore: 0,
+    competitionScore: 0,
+    trendScore: 0,
+    source: 'Sample data',
+    priceRange: '$6.00–$28.00 USD retail',
+    imageUrl: 'https://mzbzfytedyuulblucvok.supabase.co/storage/v1/object/public/product-images/made-simple-matcha-tea-moringa-face-mask-oily-skin.webp',
+    productUrl: 'https://www.madesimpleskincare.com/product/matcha-tea-moringa-face-mask/',
+  },
+  {
+    id: 'organic-lavender-grapefruit-moisturizer',
+    name: 'Lavender Grapefruit Body Moisturizer',
+    category: 'Organic',
+    description: 'Made Simple whipped body moisturizer. Manufacturer warns that heat during transit can affect its texture; confirm shipping conditions for warm destinations.',
+    supplierCost: 0,
+    suggestedPrice: 0,
+    demandScore: 0,
+    competitionScore: 0,
+    trendScore: 0,
+    source: 'Sample data',
+    priceRange: '$4.00–$16.00 USD retail',
+    imageUrl: 'https://mzbzfytedyuulblucvok.supabase.co/storage/v1/object/public/product-images/made-simple-lavender-grapefruit-body-moisturizer.webp',
+    productUrl: 'https://www.madesimpleskincare.com/product/lavender-grapefruit-body-moisturizer/',
+  },
+  {
+    id: 'organic-spirulina-hemp-mask',
+    name: 'Spirulina & Hemp Face Mask',
+    category: 'Organic',
+    description: 'Made Simple dry face mask for sensitive skin. Official retail range: $6–$28 USD. Supplier cost and fulfilment price still need confirmation.',
+    supplierCost: 0,
+    suggestedPrice: 0,
+    demandScore: 0,
+    competitionScore: 0,
+    trendScore: 0,
+    source: 'Sample data',
+    priceRange: '$6.00–$28.00 USD retail',
+    imageUrl: 'https://cdn.faire.com/fastly/1024b566d90f2bd0765f5dfb2dcf805f906272b6bd64e8f34aa82aa70139ae34.png?bg-color=FFFFFF&dpr=1&fit=crop&format=jpg&height=720&width=720',
+    productUrl: 'https://www.madesimpleskincare.com/product/spirulina-hemp-face-mask/',
+  },
+  {
+    id: 'organic-argan-geranium-serum',
+    name: 'Argan Geranium Face Serum',
+    category: 'Organic',
+    description: 'Made Simple face serum formulated for dry skin. Official retail range: $4.50–$38 USD. Supplier cost and fulfilment price still need confirmation.',
+    supplierCost: 0,
+    suggestedPrice: 0,
+    demandScore: 0,
+    competitionScore: 0,
+    trendScore: 0,
+    source: 'Sample data',
+    priceRange: '$4.50–$38.00 USD retail',
+    imageUrl: 'https://mzbzfytedyuulblucvok.supabase.co/storage/v1/object/public/product-images/made-simple-argan-geranium-face-serum.png',
+    productUrl: 'https://www.madesimpleskincare.com/product/argan-geranium-face-serum/',
+  },
+  {
+    id: 'organic-chamomile-palmarosa-face-wash',
+    name: 'Chamomile & Palmarosa Face Wash',
+    category: 'Organic',
+    description: 'Made Simple oil-based face wash for all skin types. Official retail range: $3.50–$18 USD. Supplier cost and fulfilment price still need confirmation.',
+    supplierCost: 0,
+    suggestedPrice: 0,
+    demandScore: 0,
+    competitionScore: 0,
+    trendScore: 0,
+    source: 'Sample data',
+    priceRange: '$3.50–$18.00 USD retail',
+    imageUrl: 'https://www.blackbloxie.com/cdn/shop/files/il_2048x2048.5484559218_l3hf.jpg?v=1773716751',
+    productUrl: 'https://www.madesimpleskincare.com/product/chamomile-palmarosa-face-wash-oil/',
+  },
 ];
 
 const CATEGORIES = ['All', ...Array.from(new Set(PRODUCTS.map((p) => p.category)))];
@@ -170,13 +251,43 @@ export default function Home() {
           <div className="product-grid">
             {filteredProducts.map((p) => {
               const score = opportunityScore(p);
+              const hasIllustrativeScores = p.demandScore > 0 || p.competitionScore > 0 || p.trendScore > 0;
               return <article className="product-card" key={p.id}>
+                {p.imageUrl ? (
+                  <a href={p.productUrl || '#'} target="_blank" rel="noreferrer" aria-label={`Open ${p.name} product page`} style={{ display: 'block', margin: '-1px -1px 14px', overflow: 'hidden', borderRadius: '12px 12px 0 0' }}>
+                    <img
+                      src={p.imageUrl}
+                      alt={p.name}
+                      loading="lazy"
+                      style={{ display: 'block', width: '100%', height: '190px', objectFit: 'contain', background: '#f7f8fa' }}
+                    />
+                  </a>
+                ) : null}
                 <div className="product-card-top"><span className="category-pill">{p.category}</span><span className="sample-tag">SAMPLE</span></div>
                 <h3>{p.name}</h3><p className="muted description">{p.description}</p>
-                <div className="score-row"><span>Illustrative opportunity score</span><strong>{score}/100</strong></div>
-                <div className="score-track"><span style={{ width: `${score}%` }} /></div>
-                <div className="mini-metrics"><span>Demand <b>{p.demandScore}</b></span><span>Competition <b>{p.competitionScore}</b></span><span>Trend <b>{p.trendScore}</b></span></div>
-                <div className="price-row"><div><small className="muted">Example cost</small><strong>{money(p.supplierCost)}</strong></div><div><small className="muted">Example price</small><strong>{money(p.suggestedPrice)}</strong></div></div>
+                {hasIllustrativeScores ? (
+                  <>
+                    <div className="score-row"><span>Illustrative opportunity score</span><strong>{score}/100</strong></div>
+                    <div className="score-track"><span style={{ width: `${score}%` }} /></div>
+                    <div className="mini-metrics"><span>Demand <b>{p.demandScore}</b></span><span>Competition <b>{p.competitionScore}</b></span><span>Trend <b>{p.trendScore}</b></span></div>
+                  </>
+                ) : (
+                  <p className="notice">Research scores have not been verified for this product, so no score is displayed.</p>
+                )}
+                <div className="price-row">
+                  {p.priceRange ? (
+                    <>
+                      <div><small className="muted">Manufacturer retail range</small><strong>{p.priceRange}</strong></div>
+                      <div><small className="muted">Supplier cost</small><strong>Not verified</strong></div>
+                    </>
+                  ) : (
+                    <>
+                      <div><small className="muted">Example cost</small><strong>{money(p.supplierCost)}</strong></div>
+                      <div><small className="muted">Example price</small><strong>{money(p.suggestedPrice)}</strong></div>
+                    </>
+                  )}
+                </div>
+                {p.productUrl && <p style={{ margin: '10px 0' }}><a href={p.productUrl} target="_blank" rel="noreferrer">View official product page ↗</a></p>}
                 <div className="card-actions">
                   <button className={savedIds.includes(p.id) ? 'button button-saved' : 'button button-secondary'} onClick={() => toggleSaved(p.id)}>{savedIds.includes(p.id) ? 'Saved ✓' : 'Save product'}</button>
                   <button className={compareIds.includes(p.id) ? 'button button-saved' : 'button button-secondary'} onClick={() => toggleCompare(p.id)}>{compareIds.includes(p.id) ? 'Comparing ✓' : 'Compare'}</button>
@@ -192,14 +303,25 @@ export default function Home() {
       {activeTab === 'saved' && (
         <section className="section">
           <div className="section-heading"><div><p className="eyebrow">YOUR SHORTLIST</p><h2>Saved products</h2><p className="muted">Saved products stay in this browser on this device.</p></div></div>
-          {savedProducts.length ? <div className="simple-list">{savedProducts.map((p) => <div className="simple-row" key={p.id}><div><strong>{p.name}</strong><small>{p.category} · Example price {money(p.suggestedPrice)}</small></div><button className="button button-secondary" onClick={() => toggleSaved(p.id)}>Remove</button></div>)}</div> : <div className="empty-state">You have not saved any products yet. Go to Product research and select “Save product”.</div>}
+          {savedProducts.length ? <div className="simple-list">{savedProducts.map((p) => <div className="simple-row" key={p.id}><div><strong>{p.name}</strong><small>{p.category} · {p.priceRange ? `Retail reference ${p.priceRange}` : `Example price ${money(p.suggestedPrice)}`}</small></div><button className="button button-secondary" onClick={() => toggleSaved(p.id)}>Remove</button></div>)}</div> : <div className="empty-state">You have not saved any products yet. Go to Product research and select “Save product”.</div>}
         </section>
       )}
 
       {activeTab === 'compare' && (
         <section className="section">
           <div className="section-heading"><div><p className="eyebrow">SIDE-BY-SIDE REVIEW</p><h2>Product comparison</h2><p className="muted">Select up to three products from Product research to compare them.</p></div></div>
-          {comparedProducts.length ? <div className="compare-grid">{comparedProducts.map((p) => <article className="compare-card" key={p.id}><h3>{p.name}</h3><span className="category-pill">{p.category}</span><Metric label="Opportunity score" value={`${opportunityScore(p)}/100`} /><Metric label="Demand indicator" value={`${p.demandScore}/100`} /><Metric label="Competition indicator" value={`${p.competitionScore}/100`} /><Metric label="Trend indicator" value={`${p.trendScore}/100`} /><Metric label="Example supplier cost" value={money(p.supplierCost)} /><Metric label="Example selling price" value={money(p.suggestedPrice)} /><button className="button button-secondary full-button" onClick={() => toggleCompare(p.id)}>Remove from comparison</button></article>)}</div> : <div className="empty-state">No products selected. Choose products in Product research and tap “Compare”.</div>}
+          {comparedProducts.length ? <div className="compare-grid">{comparedProducts.map((p) => <article className="compare-card" key={p.id}>
+            {p.imageUrl && <img src={p.imageUrl} alt={p.name} loading="lazy" style={{ width: '100%', height: '150px', objectFit: 'contain', background: '#f7f8fa', borderRadius: '10px' }} />}
+            <h3>{p.name}</h3><span className="category-pill">{p.category}</span>
+            {p.priceRange ? <Metric label="Manufacturer retail range" value={p.priceRange} /> : <Metric label="Opportunity score" value={`${opportunityScore(p)}/100`} />}
+            {p.demandScore > 0 && <Metric label="Demand indicator" value={`${p.demandScore}/100`} />}
+            {p.competitionScore > 0 && <Metric label="Competition indicator" value={`${p.competitionScore}/100`} />}
+            {p.trendScore > 0 && <Metric label="Trend indicator" value={`${p.trendScore}/100`} />}
+            <Metric label="Supplier cost" value={p.priceRange ? 'Not verified' : money(p.supplierCost)} />
+            {!p.priceRange && <Metric label="Example selling price" value={money(p.suggestedPrice)} />}
+            {p.productUrl && <p><a href={p.productUrl} target="_blank" rel="noreferrer">View product page ↗</a></p>}
+            <button className="button button-secondary full-button" onClick={() => toggleCompare(p.id)}>Remove from comparison</button>
+          </article>)}</div> : <div className="empty-state">No products selected. Choose products in Product research and tap “Compare”.</div>}
           <p className="notice">Comparison indicators are sample values for demonstrating the tool. They do not establish real demand or competition.</p>
         </section>
       )}
@@ -216,7 +338,7 @@ export default function Home() {
               <label>Selling price (USD)<input type="number" min="0" step="0.01" value={sellingPrice} onChange={(e) => setSellingPrice(e.target.value)} /></label>
               <label>Payment/platform fee (%)<input type="number" min="0" max="99" step="0.1" value={feePercent} onChange={(e) => setFeePercent(e.target.value)} /></label>
               <label>Advertising cost per sale (USD)<input type="number" min="0" step="0.01" value={adCost} onChange={(e) => setAdCost(e.target.value)} /></label>
-              <p className="field-note">Fee percentage is capped at 99% for calculation safety. Enter zero if you want to exclude a cost.</p>
+              <p className="field-note">Fee percentage is capped at 99% for calculation safety. Enter zero if you want to exclude a cost. Organic products with unverified supplier costs start at zero; enter a confirmed supplier quote before using the estimate.</p>
             </div>
             <div className="results-card">
               <p className="eyebrow">ESTIMATED RESULTS</p>
@@ -244,7 +366,7 @@ export default function Home() {
               { name: 'DSers', detail: 'Tool for managing AliExpress dropshipping workflows.', url: 'https://www.dsers.com/' },
             ].map((s) => <article className="supplier-card" key={s.name}><div className="supplier-icon">{s.name.slice(0, 1)}</div><h3>{s.name}</h3><p className="muted">{s.detail}</p><a className="button button-primary link-button" href={s.url} target="_blank" rel="noreferrer">Visit website ↗</a></article>)}
           </div>
-          <p className="notice">These are marketplace/service links, not verified suppliers for the sample products. Check seller reviews, product quality, delivery times, return policies and total landed cost before making any purchase.</p>
+          <p className="notice">These are marketplace/service links, not verified suppliers for the sample products. Check seller reviews, product quality, delivery times, return policies and total landed cost before making any purchase. The Organic products currently link to manufacturer product pages; a dropshipping arrangement and shipping cost have not been confirmed.</p>
         </section>
       )}
 
