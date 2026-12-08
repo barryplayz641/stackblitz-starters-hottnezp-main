@@ -33,7 +33,7 @@ const PRODUCTS: Product[] = [
   { id: 'plantpot', name: 'Self-Watering Planter', category: 'Home & Kitchen', description: 'Planter designed to simplify plant care.', supplierCost: 7, suggestedPrice: 23.99, demandScore: 65, competitionScore: 43, trendScore: 68, source: 'Sample data' },
 
   // ORGANIC CATEGORY
-  // The retail ranges below are manufacturer-listed reference prices, not confirmed dropshipping costs.
+  // Retail ranges below are manufacturer-listed reference prices, not confirmed dropshipping costs.
   {
     id: 'organic-matcha-moringa-mask',
     name: 'Matcha Tea & Moringa Face Mask',
@@ -116,7 +116,7 @@ const money = (value: number) => new Intl.NumberFormat('en-US', { style: 'curren
 const clamp = (n: number, min: number, max: number) => Math.min(max, Math.max(min, n));
 
 function opportunityScore(product: Product) {
-  // A transparent illustrative score: higher demand/trend and lower competition score better.
+  // Illustrative score: higher demand/trend and lower competition score better.
   return Math.round(product.demandScore * 0.4 + (100 - product.competitionScore) * 0.3 + product.trendScore * 0.3);
 }
 
@@ -193,7 +193,9 @@ export default function Home() {
   const toggleCompare = (id: string) => {
     setCompareIds((current) => current.includes(id) ? current.filter((x) => x !== id) : current.length >= 3 ? current : [...current, id]);
   };
-  const useProductInCalculator = (product: Product) => {
+
+  // Renamed to avoid React interpreting this ordinary event handler as a Hook.
+  const applyProductToCalculator = (product: Product) => {
     setSupplierCost(String(product.supplierCost));
     setSellingPrice(String(product.suggestedPrice));
     setActiveTab('calculator');
@@ -291,7 +293,7 @@ export default function Home() {
                 <div className="card-actions">
                   <button className={savedIds.includes(p.id) ? 'button button-saved' : 'button button-secondary'} onClick={() => toggleSaved(p.id)}>{savedIds.includes(p.id) ? 'Saved ✓' : 'Save product'}</button>
                   <button className={compareIds.includes(p.id) ? 'button button-saved' : 'button button-secondary'} onClick={() => toggleCompare(p.id)}>{compareIds.includes(p.id) ? 'Comparing ✓' : 'Compare'}</button>
-                  <button className="button button-primary" onClick={() => useProductInCalculator(p)}>Calculate</button>
+                  <button className="button button-primary" onClick={() => applyProductToCalculator(p)}>Calculate</button>
                 </div>
               </article>;
             })}
