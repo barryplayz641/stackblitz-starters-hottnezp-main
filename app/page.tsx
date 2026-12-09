@@ -7,375 +7,193 @@ type Product = {
   name: string;
   category: string;
   description: string;
-  supplierCost: number;
-  suggestedPrice: number;
-  demandScore: number;
-  competitionScore: number;
-  trendScore: number;
-  source: 'Sample data';
-  imageUrl?: string;
-  productUrl?: string;
-  priceRange?: string;
+  demoPrice: number;
+  image: string;
+  supplier: string;
+  verification: 'Demo only' | 'Verification pending';
+  notes: string;
 };
 
-const PRODUCTS: Product[] = [
-  { id: 'earbuds', name: 'Wireless Earbuds', category: 'Electronics', description: 'Compact everyday audio accessory.', supplierCost: 8, suggestedPrice: 24.99, demandScore: 78, competitionScore: 82, trendScore: 72, source: 'Sample data' },
-  { id: 'blender', name: 'Portable Blender', category: 'Home & Kitchen', description: 'Portable drink and smoothie blender.', supplierCost: 12, suggestedPrice: 34.99, demandScore: 75, competitionScore: 58, trendScore: 80, source: 'Sample data' },
-  { id: 'lamp', name: 'LED Desk Lamp', category: 'Home & Kitchen', description: 'Adjustable lighting for desks and study spaces.', supplierCost: 9, suggestedPrice: 29.99, demandScore: 69, competitionScore: 52, trendScore: 67, source: 'Sample data' },
-  { id: 'stand', name: 'Phone Stand', category: 'Accessories', description: 'Foldable stand for phones and small devices.', supplierCost: 3, suggestedPrice: 14.99, demandScore: 70, competitionScore: 76, trendScore: 61, source: 'Sample data' },
-  { id: 'petbrush', name: 'Pet Grooming Brush', category: 'Pet Supplies', description: 'Reusable grooming accessory for pet owners.', supplierCost: 4, suggestedPrice: 17.99, demandScore: 82, competitionScore: 48, trendScore: 74, source: 'Sample data' },
-  { id: 'bands', name: 'Resistance Bands', category: 'Sports', description: 'Portable exercise bands for home workouts.', supplierCost: 5, suggestedPrice: 19.99, demandScore: 73, competitionScore: 63, trendScore: 70, source: 'Sample data' },
-  { id: 'makeupbag', name: 'Travel Makeup Bag', category: 'Beauty', description: 'Travel organiser for cosmetics and toiletries.', supplierCost: 6, suggestedPrice: 21.99, demandScore: 67, competitionScore: 55, trendScore: 65, source: 'Sample data' },
-  { id: 'watch', name: 'Smart Watch', category: 'Electronics', description: 'Wearable device concept for product research.', supplierCost: 18, suggestedPrice: 49.99, demandScore: 80, competitionScore: 91, trendScore: 77, source: 'Sample data' },
-  { id: 'organizer', name: 'Drawer Organizer', category: 'Home & Kitchen', description: 'Simple storage solution for home organisation.', supplierCost: 7, suggestedPrice: 22.99, demandScore: 71, competitionScore: 46, trendScore: 63, source: 'Sample data' },
-  { id: 'bottle', name: 'Insulated Water Bottle', category: 'Sports', description: 'Reusable bottle for daily hydration.', supplierCost: 8, suggestedPrice: 25.99, demandScore: 84, competitionScore: 79, trendScore: 81, source: 'Sample data' },
-  { id: 'backpack', name: 'Travel Backpack', category: 'Fashion', description: 'Everyday bag with travel-friendly storage.', supplierCost: 16, suggestedPrice: 44.99, demandScore: 76, competitionScore: 66, trendScore: 71, source: 'Sample data' },
-  { id: 'plantpot', name: 'Self-Watering Planter', category: 'Home & Kitchen', description: 'Planter designed to simplify plant care.', supplierCost: 7, suggestedPrice: 23.99, demandScore: 65, competitionScore: 43, trendScore: 68, source: 'Sample data' },
-
-  // ORGANIC CATEGORY
-  // Retail ranges below are manufacturer-listed reference prices, not confirmed dropshipping costs.
-  {
-    id: 'organic-matcha-moringa-mask',
-    name: 'Matcha Tea & Moringa Face Mask',
-    category: 'Organic',
-    description: 'Made Simple dry face mask for oily skin. Official retail range: $6–$28 USD. Supplier cost and fulfilment price still need confirmation.',
-    supplierCost: 0,
-    suggestedPrice: 0,
-    demandScore: 0,
-    competitionScore: 0,
-    trendScore: 0,
-    source: 'Sample data',
-    priceRange: '$6.00–$28.00 USD retail',
-    imageUrl: 'https://mzbzfytedyuulblucvok.supabase.co/storage/v1/object/public/product-images/made-simple-matcha-tea-moringa-face-mask-oily-skin.webp',
-    productUrl: 'https://www.madesimpleskincare.com/product/matcha-tea-moringa-face-mask/',
-  },
-  {
-    id: 'organic-lavender-grapefruit-moisturizer',
-    name: 'Lavender Grapefruit Body Moisturizer',
-    category: 'Organic',
-    description: 'Made Simple whipped body moisturizer. Manufacturer warns that heat during transit can affect its texture; confirm shipping conditions for warm destinations.',
-    supplierCost: 0,
-    suggestedPrice: 0,
-    demandScore: 0,
-    competitionScore: 0,
-    trendScore: 0,
-    source: 'Sample data',
-    priceRange: '$4.00–$16.00 USD retail',
-    imageUrl: 'https://mzbzfytedyuulblucvok.supabase.co/storage/v1/object/public/product-images/made-simple-lavender-grapefruit-body-moisturizer.webp',
-    productUrl: 'https://www.madesimpleskincare.com/product/lavender-grapefruit-body-moisturizer/',
-  },
-  {
-    id: 'organic-spirulina-hemp-mask',
-    name: 'Spirulina & Hemp Face Mask',
-    category: 'Organic',
-    description: 'Made Simple dry face mask for sensitive skin. Official retail range: $6–$28 USD. Supplier cost and fulfilment price still need confirmation.',
-    supplierCost: 0,
-    suggestedPrice: 0,
-    demandScore: 0,
-    competitionScore: 0,
-    trendScore: 0,
-    source: 'Sample data',
-    priceRange: '$6.00–$28.00 USD retail',
-    imageUrl: 'https://cdn.faire.com/fastly/1024b566d90f2bd0765f5dfb2dcf805f906272b6bd64e8f34aa82aa70139ae34.png?bg-color=FFFFFF&dpr=1&fit=crop&format=jpg&height=720&width=720',
-    productUrl: 'https://www.madesimpleskincare.com/product/spirulina-hemp-face-mask/',
-  },
-  {
-    id: 'organic-argan-geranium-serum',
-    name: 'Argan Geranium Face Serum',
-    category: 'Organic',
-    description: 'Made Simple face serum formulated for dry skin. Official retail range: $4.50–$38 USD. Supplier cost and fulfilment price still need confirmation.',
-    supplierCost: 0,
-    suggestedPrice: 0,
-    demandScore: 0,
-    competitionScore: 0,
-    trendScore: 0,
-    source: 'Sample data',
-    priceRange: '$4.50–$38.00 USD retail',
-    imageUrl: 'https://mzbzfytedyuulblucvok.supabase.co/storage/v1/object/public/product-images/made-simple-argan-geranium-face-serum.png',
-    productUrl: 'https://www.madesimpleskincare.com/product/argan-geranium-face-serum/',
-  },
-  {
-    id: 'organic-chamomile-palmarosa-face-wash',
-    name: 'Chamomile & Palmarosa Face Wash',
-    category: 'Organic',
-    description: 'Made Simple oil-based face wash for all skin types. Official retail range: $3.50–$18 USD. Supplier cost and fulfilment price still need confirmation.',
-    supplierCost: 0,
-    suggestedPrice: 0,
-    demandScore: 0,
-    competitionScore: 0,
-    trendScore: 0,
-    source: 'Sample data',
-    priceRange: '$3.50–$18.00 USD retail',
-    imageUrl: 'https://www.blackbloxie.com/cdn/shop/files/il_2048x2048.5484559218_l3hf.jpg?v=1773716751',
-    productUrl: 'https://www.madesimpleskincare.com/product/chamomile-palmarosa-face-wash-oil/',
-  },
+const products: Product[] = [
+  { id: 'e1', name: 'Wireless Earbuds', category: 'Electronics', description: 'Compact wireless audio earbuds for everyday listening.', demoPrice: 19.99, image: 'https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?w=900&q=85', supplier: 'Supplier not verified', verification: 'Demo only', notes: 'Illustrative listing and price.' },
+  { id: 'e2', name: 'Bluebay OWS 90 Open-Ear Earbuds', category: 'Electronics', description: 'Open-ear wireless audio product candidate.', demoPrice: 7.99, image: 'https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=900&q=85', supplier: 'Bluebay listing — details pending', verification: 'Verification pending', notes: 'Previously surfaced listing price; shipping and current stock need confirmation.' },
+  { id: 'e3', name: 'Q10 Hybrid Earbuds', category: 'Electronics', description: 'Hybrid-style wireless earbuds product candidate.', demoPrice: 10.99, image: 'https://images.unsplash.com/photo-1606220588913-b3aacb4d2f46?w=900&q=85', supplier: 'Supplier listing — details pending', verification: 'Verification pending', notes: 'Previously surfaced listing price; exact supplier and terms need confirmation.' },
+  { id: 'e4', name: 'Smart Watch', category: 'Electronics', description: 'Wearable device concept for notifications and activity tracking.', demoPrice: 29.99, image: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=900&q=85', supplier: 'SZJOYTech candidate', verification: 'Verification pending', notes: 'SZJOYTech X10 MAX model SZJT-SW-006: listed US$3.22 EXW, MOQ 50; stock, FCC and battery documents pending.' },
+  { id: 'e5', name: 'LED Desk Lamp', category: 'Electronics', description: 'Adjustable desk lighting for a home or study workspace.', demoPrice: 24.99, image: 'https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=900&q=85', supplier: 'Supplier not verified', verification: 'Demo only', notes: 'Illustrative listing and price.' },
+  { id: 'h1', name: 'Portable Blender', category: 'Home & Kitchen', description: 'Portable blending appliance concept for smoothies and drinks.', demoPrice: 34.99, image: 'https://images.unsplash.com/photo-1570222094114-d054a817e56b?w=900&q=85', supplier: 'Supplier not verified', verification: 'Demo only', notes: 'Illustrative listing and price.' },
+  { id: 'h2', name: 'Drawer Organizer', category: 'Home & Kitchen', description: 'Storage organizer for drawers and household items.', demoPrice: 14.99, image: 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=900&q=85', supplier: 'Supplier not verified', verification: 'Demo only', notes: 'Illustrative listing and price.' },
+  { id: 'h3', name: 'Insulated Water Bottle', category: 'Home & Kitchen', description: 'Reusable insulated bottle for hot or cold drinks.', demoPrice: 22.99, image: 'https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=900&q=85', supplier: 'Supplier not verified', verification: 'Demo only', notes: 'Illustrative listing and price.' },
+  { id: 'h4', name: 'Self-Watering Planter', category: 'Home & Kitchen', description: 'Planter concept with a water reservoir insert.', demoPrice: 32.00, image: 'https://images.unsplash.com/photo-1485955900006-10f4d324d411?w=900&q=85', supplier: 'Greenery Unlimited candidate', verification: 'Verification pending', notes: 'Franklin 12, SKU P-C-FRA12-CO; published wholesale US$16, Faire minimum order applies; exact stock and shipping pending.' },
+  { id: 'a1', name: 'Phone Stand', category: 'Accessories', description: 'Desktop stand concept for hands-free phone viewing.', demoPrice: 12.99, image: 'https://images.unsplash.com/photo-1586953208448-b95a79798f07?w=900&q=85', supplier: 'Supplier not verified', verification: 'Demo only', notes: 'Illustrative listing and price.' },
+  { id: 'a2', name: 'Digital Luggage Scale', category: 'Accessories', description: 'Compact travel scale concept for checking luggage weight.', demoPrice: 13.99, image: 'https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=900&q=85', supplier: 'Supplier not verified', verification: 'Demo only', notes: 'Replacement candidate; supplier terms need checking.' },
+  { id: 'a3', name: 'Wander & Roam Travel Backpack', category: 'Accessories', description: 'Travel backpack listed with recycled polyester fabric and a padded laptop compartment.', demoPrice: 58.78, image: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=900&q=85', supplier: 'BagzDepot', verification: 'Verification pending', notes: 'SKU PCN-1126-01-Black-BK. Listing shows US$58.78; exact stock count, quote, shipping, resale permission and sample quality pending.' },
+  { id: 's1', name: 'Resistance Bands', category: 'Sports & Fitness', description: 'Resistance band set concept for home exercise and mobility.', demoPrice: 16.99, image: 'https://images.unsplash.com/photo-1598289431512-b97b0917affc?w=900&q=85', supplier: 'Supplier not verified', verification: 'Demo only', notes: 'Illustrative listing and price.' },
+  { id: 'p1', name: 'Pet Grooming Brush', category: 'Pet Supplies', description: 'Grooming brush concept for routine pet coat care.', demoPrice: 11.99, image: 'https://images.unsplash.com/photo-1548199973-03cce0bbc87b?w=900&q=85', supplier: 'Supplier not verified', verification: 'Demo only', notes: 'Illustrative listing and price.' },
+  { id: 'b1', name: 'Travel Makeup Bag', category: 'Beauty', description: 'Travel storage bag concept for personal care and beauty items.', demoPrice: 18.99, image: 'https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=900&q=85', supplier: 'Supplier not verified', verification: 'Demo only', notes: 'Illustrative listing and price.' },
+  { id: 'f1', name: 'Printed Jumpsuit', category: 'Fashion', description: 'Printed one-piece outfit concept.', demoPrice: 39.99, image: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=900&q=85', supplier: 'Supplier not verified', verification: 'Demo only', notes: 'Illustrative listing and price.' },
+  { id: 'o1', name: 'One Love Organics Botanical A Facial Cleanser', category: 'Organic', description: 'Facial cleanser listed in the COSMOS ORGANIC directory; manufacturer reports 53% organic ingredients.', demoPrice: 42.00, image: 'https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=900&q=85', supplier: 'One Love Organics', verification: 'Verification pending', notes: 'Directory match identified; current certificate, wholesale terms, stock and resale permission pending.' },
+  { id: 'o2', name: 'KORA Organics Turmeric Glow Moisturizer', category: 'Organic', description: 'Moisturizer listed in the COSMOS ORGANIC directory; manufacturer reports 70% organic ingredients.', demoPrice: 68.00, image: 'https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=900&q=85', supplier: 'KORA Organics', verification: 'Verification pending', notes: 'Preorder/waitlist indicators previously seen; current certificate, wholesale terms and stock pending.' },
+  { id: 'o3', name: 'KORA Organics Milky Mushroom Ultra-Hydrating Mask', category: 'Organic', description: 'Hydrating mask listed in the COSMOS ORGANIC directory; manufacturer reports 86.9% organic ingredients.', demoPrice: 56.00, image: 'https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?w=900&q=85', supplier: 'KORA Organics', verification: 'Verification pending', notes: 'Current certificate, wholesale terms, stock and resale permission pending.' },
+  { id: 'o4', name: 'KORA Organics Turmeric Glow Drops', category: 'Organic', description: 'Facial serum listed in the COSMOS ORGANIC directory; manufacturer reports 74.4% organic ingredients.', demoPrice: 79.00, image: 'https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?w=900&q=85', supplier: 'KORA Organics', verification: 'Verification pending', notes: 'Marketed as Niacinamide Alternative Serum; current certificate, wholesale terms, stock and resale permission pending.' },
+  { id: 'o5', name: 'KORA Organics Noni Radiant Eye Oil', category: 'Organic', description: 'Eye oil listed in the COSMOS ORGANIC directory.', demoPrice: 46.00, image: 'https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=900&q=85', supplier: 'KORA Organics', verification: 'Verification pending', notes: 'Current certificate, wholesale terms, stock and resale permission pending.' },
 ];
 
-const CATEGORIES = ['All', ...Array.from(new Set(PRODUCTS.map((p) => p.category)))];
-const money = (value: number) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(Number.isFinite(value) ? value : 0);
-const clamp = (n: number, min: number, max: number) => Math.min(max, Math.max(min, n));
+const categories = ['All categories', 'Electronics', 'Home & Kitchen', 'Beauty', 'Fashion', 'Sports & Fitness', 'Pet Supplies', 'Accessories', 'Organic'];
 
-function opportunityScore(product: Product) {
-  // Illustrative score: higher demand/trend and lower competition score better.
-  return Math.round(product.demandScore * 0.4 + (100 - product.competitionScore) * 0.3 + product.trendScore * 0.3);
-}
-
-function Metric({ label, value, hint }: { label: string; value: string; hint?: string }) {
-  return <div className="metric"><span className="muted">{label}</span><strong>{value}</strong>{hint && <small className="muted">{hint}</small>}</div>;
-}
+const money = (value: number) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(value);
 
 export default function Home() {
-  const [searchTerm, setSearchTerm] = useState('');
-  const [category, setCategory] = useState('All');
-  const [sortBy, setSortBy] = useState('score');
-  const [savedIds, setSavedIds] = useState<string[]>([]);
-  const [compareIds, setCompareIds] = useState<string[]>([]);
-  const [loaded, setLoaded] = useState(false);
-  const [activeTab, setActiveTab] = useState('research');
-  const [supplierCost, setSupplierCost] = useState('10');
-  const [shippingCost, setShippingCost] = useState('3');
-  const [otherCosts, setOtherCosts] = useState('1');
-  const [sellingPrice, setSellingPrice] = useState('29.99');
-  const [feePercent, setFeePercent] = useState('3');
-  const [adCost, setAdCost] = useState('5');
+  const [search, setSearch] = useState('');
+  const [category, setCategory] = useState('All categories');
+  const [saved, setSaved] = useState<string[]>([]);
+  const [selected, setSelected] = useState<Product | null>(null);
+  const [cost, setCost] = useState('10');
+  const [margin, setMargin] = useState('40');
 
   useEffect(() => {
     try {
-      const saved = localStorage.getItem('productscope-saved-v2');
-      if (saved) {
-        const parsed: unknown = JSON.parse(saved);
-        if (Array.isArray(parsed)) setSavedIds(parsed.filter((x): x is string => typeof x === 'string'));
-      }
-    } catch {
-      // Ignore invalid local browser storage and continue with an empty saved list.
-    }
-    setLoaded(true);
+      const raw = localStorage.getItem('merqvista-saved');
+      if (raw) setSaved(JSON.parse(raw));
+    } catch { /* ignore invalid local data */ }
   }, []);
 
   useEffect(() => {
-    if (loaded) localStorage.setItem('productscope-saved-v2', JSON.stringify(savedIds));
-  }, [savedIds, loaded]);
+    localStorage.setItem('merqvista-saved', JSON.stringify(saved));
+  }, [saved]);
 
-  const filteredProducts = useMemo(() => {
-    const q = searchTerm.trim().toLowerCase();
-    const list = PRODUCTS.filter((p) =>
-      (category === 'All' || p.category === category) &&
-      (!q || `${p.name} ${p.category} ${p.description}`.toLowerCase().includes(q))
-    );
-    return [...list].sort((a, b) => {
-      if (sortBy === 'demand') return b.demandScore - a.demandScore;
-      if (sortBy === 'competition') return a.competitionScore - b.competitionScore;
-      if (sortBy === 'trend') return b.trendScore - a.trendScore;
-      return opportunityScore(b) - opportunityScore(a);
-    });
-  }, [searchTerm, category, sortBy]);
+  const visibleProducts = useMemo(() => products.filter((p) => {
+    const matchesCategory = category === 'All categories' || p.category === category;
+    const q = search.trim().toLowerCase();
+    const matchesSearch = !q || [p.name, p.category, p.description, p.supplier].some((v) => v.toLowerCase().includes(q));
+    return matchesCategory && matchesSearch;
+  }), [search, category]);
 
-  const savedProducts = PRODUCTS.filter((p) => savedIds.includes(p.id));
-  const comparedProducts = PRODUCTS.filter((p) => compareIds.includes(p.id));
+  const sellingPrice = Number(cost) > 0 && Number(margin) >= 0 && Number(margin) < 100
+    ? Number(cost) / (1 - Number(margin) / 100)
+    : 0;
 
-  const cost = Math.max(0, Number(supplierCost) || 0);
-  const shipping = Math.max(0, Number(shippingCost) || 0);
-  const other = Math.max(0, Number(otherCosts) || 0);
-  const price = Math.max(0, Number(sellingPrice) || 0);
-  const fee = clamp(Number(feePercent) || 0, 0, 99);
-  const ads = Math.max(0, Number(adCost) || 0);
-  const processingFee = price * fee / 100;
-  const totalCost = cost + shipping + other + processingFee + ads;
-  const profit = price - totalCost;
-  const margin = price > 0 ? profit / price * 100 : 0;
-  const roi = totalCost > 0 ? profit / totalCost * 100 : 0;
-  const breakEvenPrice = (cost + shipping + other + ads) / (1 - fee / 100);
-  const maxAdCost = price * (1 - fee / 100) - cost - shipping - other;
-
-  const toggleSaved = (id: string) => {
-    setSavedIds((current) => current.includes(id) ? current.filter((x) => x !== id) : [...current, id]);
-  };
-  const toggleCompare = (id: string) => {
-    setCompareIds((current) => current.includes(id) ? current.filter((x) => x !== id) : current.length >= 3 ? current : [...current, id]);
-  };
-
-  // Renamed to avoid React interpreting this ordinary event handler as a Hook.
-  const applyProductToCalculator = (product: Product) => {
-    setSupplierCost(String(product.supplierCost));
-    setSellingPrice(String(product.suggestedPrice));
-    setActiveTab('calculator');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
+  const toggleSaved = (id: string) => setSaved((current) =>
+    current.includes(id) ? current.filter((item) => item !== id) : [...current, id]
+  );
 
   return (
-    <main className="app-shell">
-      <header className="topbar">
-        <a className="brand" href="#" onClick={() => setActiveTab('research')}>
-          <span className="brand-mark">P</span>
-          <span>Product<span className="brand-accent">Scope</span><small>PRODUCT RESEARCH WORKSPACE</small></span>
-        </a>
-        <span className="plan-pill">FREE WORKSPACE</span>
-      </header>
+    <main className="min-h-screen bg-slate-950 text-slate-100">
+      <div className="mx-auto max-w-7xl px-4 py-7 sm:px-6 lg:px-8">
+        <header className="mb-8 flex flex-col gap-4 rounded-3xl border border-slate-800 bg-slate-900 p-6 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <div className="text-xs font-semibold tracking-[0.28em] text-cyan-300">E-COMMERCE INTELLIGENCE</div>
+            <h1 className="mt-2 text-3xl font-black tracking-tight sm:text-4xl">MERQVISTA</h1>
+            <p className="mt-2 text-sm text-slate-400">Find Products. Discover Opportunities.</p>
+          </div>
+          <div className="rounded-2xl border border-cyan-900 bg-slate-950 px-4 py-3 text-sm text-cyan-200">
+            <div className="font-semibold">TEST RUN · USD</div>
+            <div className="mt-1 text-xs text-slate-400">{products.length} sample listings · 8 categories</div>
+          </div>
+        </header>
 
-      <section className="hero">
-        <div>
-          <p className="eyebrow">YOUR SHOPIFY RESEARCH DESK</p>
-          <h1>Find ideas. Compare options.<br /><span>Understand the numbers.</span></h1>
-          <p className="hero-copy">Research product ideas, estimate costs and keep your shortlist organised in one place.</p>
-        </div>
-        <div className="hero-note"><strong>Demo research mode</strong><span>Scores and product details below are illustrative sample data, not live market measurements.</span></div>
-      </section>
+        <section className="mb-6 grid gap-4 md:grid-cols-3">
+          <div className="rounded-2xl border border-slate-800 bg-slate-900 p-4">
+            <div className="text-sm text-slate-400">Catalogue entries</div>
+            <div className="mt-1 text-3xl font-bold">{products.length}</div>
+            <div className="text-xs text-slate-500">Sample entries currently loaded</div>
+          </div>
+          <div className="rounded-2xl border border-slate-800 bg-slate-900 p-4">
+            <div className="text-sm text-slate-400">Saved products</div>
+            <div className="mt-1 text-3xl font-bold">{saved.length}</div>
+            <div className="text-xs text-slate-500">Stored on this device</div>
+          </div>
+          <div className="rounded-2xl border border-amber-900/70 bg-amber-950/30 p-4">
+            <div className="text-sm text-amber-300">Research status</div>
+            <div className="mt-1 text-xl font-bold">Demo catalogue</div>
+            <div className="text-xs text-amber-200/70">Prices and images are illustrative unless a note says otherwise.</div>
+          </div>
+        </section>
 
-      <nav className="tabs" aria-label="Main navigation">
-        {[
-          ['research', 'Product research'],
-          ['saved', `Saved (${savedIds.length})`],
-          ['compare', `Compare (${compareIds.length})`],
-          ['calculator', 'Profit calculator'],
-          ['suppliers', 'Suppliers'],
-        ].map(([id, label]) => (
-          <button key={id} className={activeTab === id ? 'tab active' : 'tab'} onClick={() => setActiveTab(id)}>{label}</button>
-        ))}
-      </nav>
-
-      <section className="stats-grid">
-        <Metric label="PRODUCT IDEAS" value={String(PRODUCTS.length)} hint="Sample catalogue" />
-        <Metric label="SAVED IDEAS" value={String(savedIds.length)} hint="Stored on this device" />
-        <Metric label="IN COMPARISON" value={String(compareIds.length)} hint="Maximum 3 products" />
-        <Metric label="RESEARCH TOOLS" value="5" hint="Included in this workspace" />
-      </section>
-
-      {activeTab === 'research' && (
-        <section className="section">
-          <div className="section-heading"><div><p className="eyebrow">DISCOVERY</p><h2>Product research</h2><p className="muted">Search the sample catalogue and review its illustrative indicators.</p></div></div>
-          <div className="toolbar">
-            <input aria-label="Search products" value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} placeholder="Search products, categories..." />
-            <select aria-label="Filter category" value={category} onChange={(e) => setCategory(e.target.value)}>{CATEGORIES.map((c) => <option key={c}>{c}</option>)}</select>
-            <select aria-label="Sort products" value={sortBy} onChange={(e) => setSortBy(e.target.value)}>
-              <option value="score">Sort: opportunity score</option><option value="demand">Sort: demand indicator</option><option value="competition">Sort: lower competition</option><option value="trend">Sort: trend indicator</option>
+        <section className="mb-6 rounded-2xl border border-slate-800 bg-slate-900 p-4">
+          <div className="grid gap-3 md:grid-cols-[1fr_240px]">
+            <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search products, categories or suppliers..." className="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-sm outline-none focus:border-cyan-400" />
+            <select value={category} onChange={(e) => setCategory(e.target.value)} className="rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-sm">
+              {categories.map((item) => <option key={item}>{item}</option>)}
             </select>
           </div>
-          <div className="product-grid">
-            {filteredProducts.map((p) => {
-              const score = opportunityScore(p);
-              const hasIllustrativeScores = p.demandScore > 0 || p.competitionScore > 0 || p.trendScore > 0;
-              return <article className="product-card" key={p.id}>
-                {p.imageUrl ? (
-                  <a href={p.productUrl || '#'} target="_blank" rel="noreferrer" aria-label={`Open ${p.name} product page`} style={{ display: 'block', margin: '-1px -1px 14px', overflow: 'hidden', borderRadius: '12px 12px 0 0' }}>
-                    <img
-                      src={p.imageUrl}
-                      alt={p.name}
-                      loading="lazy"
-                      style={{ display: 'block', width: '100%', height: '190px', objectFit: 'contain', background: '#f7f8fa' }}
-                    />
-                  </a>
-                ) : null}
-                <div className="product-card-top"><span className="category-pill">{p.category}</span><span className="sample-tag">SAMPLE</span></div>
-                <h3>{p.name}</h3><p className="muted description">{p.description}</p>
-                {hasIllustrativeScores ? (
-                  <>
-                    <div className="score-row"><span>Illustrative opportunity score</span><strong>{score}/100</strong></div>
-                    <div className="score-track"><span style={{ width: `${score}%` }} /></div>
-                    <div className="mini-metrics"><span>Demand <b>{p.demandScore}</b></span><span>Competition <b>{p.competitionScore}</b></span><span>Trend <b>{p.trendScore}</b></span></div>
-                  </>
-                ) : (
-                  <p className="notice">Research scores have not been verified for this product, so no score is displayed.</p>
-                )}
-                <div className="price-row">
-                  {p.priceRange ? (
-                    <>
-                      <div><small className="muted">Manufacturer retail range</small><strong>{p.priceRange}</strong></div>
-                      <div><small className="muted">Supplier cost</small><strong>Not verified</strong></div>
-                    </>
-                  ) : (
-                    <>
-                      <div><small className="muted">Example cost</small><strong>{money(p.supplierCost)}</strong></div>
-                      <div><small className="muted">Example price</small><strong>{money(p.suggestedPrice)}</strong></div>
-                    </>
-                  )}
-                </div>
-                {p.productUrl && <p style={{ margin: '10px 0' }}><a href={p.productUrl} target="_blank" rel="noreferrer">View official product page ↗</a></p>}
-                <div className="card-actions">
-                  <button className={savedIds.includes(p.id) ? 'button button-saved' : 'button button-secondary'} onClick={() => toggleSaved(p.id)}>{savedIds.includes(p.id) ? 'Saved ✓' : 'Save product'}</button>
-                  <button className={compareIds.includes(p.id) ? 'button button-saved' : 'button button-secondary'} onClick={() => toggleCompare(p.id)}>{compareIds.includes(p.id) ? 'Comparing ✓' : 'Compare'}</button>
-                  <button className="button button-primary" onClick={() => applyProductToCalculator(p)}>Calculate</button>
-                </div>
-              </article>;
-            })}
+          <div className="mt-3 flex flex-wrap gap-2">
+            {categories.slice(1).map((item) => (
+              <button key={item} onClick={() => setCategory(category === item ? 'All categories' : item)} className={`rounded-full px-3 py-1.5 text-xs font-medium ${category === item ? 'bg-cyan-400 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}>{item}</button>
+            ))}
           </div>
-          {filteredProducts.length === 0 && <div className="empty-state">No sample products match that search. Try another word or category.</div>}
         </section>
-      )}
 
-      {activeTab === 'saved' && (
-        <section className="section">
-          <div className="section-heading"><div><p className="eyebrow">YOUR SHORTLIST</p><h2>Saved products</h2><p className="muted">Saved products stay in this browser on this device.</p></div></div>
-          {savedProducts.length ? <div className="simple-list">{savedProducts.map((p) => <div className="simple-row" key={p.id}><div><strong>{p.name}</strong><small>{p.category} · {p.priceRange ? `Retail reference ${p.priceRange}` : `Example price ${money(p.suggestedPrice)}`}</small></div><button className="button button-secondary" onClick={() => toggleSaved(p.id)}>Remove</button></div>)}</div> : <div className="empty-state">You have not saved any products yet. Go to Product research and select “Save product”.</div>}
+        <section className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+          {visibleProducts.map((product) => (
+            <article key={product.id} className="overflow-hidden rounded-2xl border border-slate-800 bg-slate-900">
+              <button onClick={() => setSelected(product)} className="block w-full text-left">
+                <img src={product.image} alt={`Illustrative image for ${product.name}`} className="h-52 w-full object-cover" loading="lazy" />
+              </button>
+              <div className="p-4">
+                <div className="mb-2 flex items-center justify-between gap-2">
+                  <span className="rounded-full bg-slate-800 px-2.5 py-1 text-xs text-cyan-200">{product.category}</span>
+                  <span className={`rounded-full px-2.5 py-1 text-[10px] font-semibold ${product.verification === 'Verification pending' ? 'bg-amber-950 text-amber-300' : 'bg-slate-800 text-slate-400'}`}>{product.verification}</span>
+                </div>
+                <h2 className="min-h-12 text-lg font-semibold">{product.name}</h2>
+                <p className="mt-2 line-clamp-2 min-h-10 text-sm text-slate-400">{product.description}</p>
+                <div className="mt-4 flex items-center justify-between">
+                  <div>
+                    <div className="text-xs text-slate-500">Demo / reference price</div>
+                    <div className="text-xl font-bold">{money(product.demoPrice)}</div>
+                  </div>
+                  <button onClick={() => toggleSaved(product.id)} className="rounded-xl border border-slate-700 px-3 py-2 text-sm hover:border-cyan-400">
+                    {saved.includes(product.id) ? '★ Saved' : '☆ Save'}
+                  </button>
+                </div>
+                <button onClick={() => setSelected(product)} className="mt-4 w-full rounded-xl bg-cyan-400 px-4 py-2.5 text-sm font-bold text-slate-950 hover:bg-cyan-300">View details</button>
+              </div>
+            </article>
+          ))}
         </section>
-      )}
 
-      {activeTab === 'compare' && (
-        <section className="section">
-          <div className="section-heading"><div><p className="eyebrow">SIDE-BY-SIDE REVIEW</p><h2>Product comparison</h2><p className="muted">Select up to three products from Product research to compare them.</p></div></div>
-          {comparedProducts.length ? <div className="compare-grid">{comparedProducts.map((p) => <article className="compare-card" key={p.id}>
-            {p.imageUrl && <img src={p.imageUrl} alt={p.name} loading="lazy" style={{ width: '100%', height: '150px', objectFit: 'contain', background: '#f7f8fa', borderRadius: '10px' }} />}
-            <h3>{p.name}</h3><span className="category-pill">{p.category}</span>
-            {p.priceRange ? <Metric label="Manufacturer retail range" value={p.priceRange} /> : <Metric label="Opportunity score" value={`${opportunityScore(p)}/100`} />}
-            {p.demandScore > 0 && <Metric label="Demand indicator" value={`${p.demandScore}/100`} />}
-            {p.competitionScore > 0 && <Metric label="Competition indicator" value={`${p.competitionScore}/100`} />}
-            {p.trendScore > 0 && <Metric label="Trend indicator" value={`${p.trendScore}/100`} />}
-            <Metric label="Supplier cost" value={p.priceRange ? 'Not verified' : money(p.supplierCost)} />
-            {!p.priceRange && <Metric label="Example selling price" value={money(p.suggestedPrice)} />}
-            {p.productUrl && <p><a href={p.productUrl} target="_blank" rel="noreferrer">View product page ↗</a></p>}
-            <button className="button button-secondary full-button" onClick={() => toggleCompare(p.id)}>Remove from comparison</button>
-          </article>)}</div> : <div className="empty-state">No products selected. Choose products in Product research and tap “Compare”.</div>}
-          <p className="notice">Comparison indicators are sample values for demonstrating the tool. They do not establish real demand or competition.</p>
-        </section>
-      )}
+        {visibleProducts.length === 0 && <div className="rounded-2xl border border-slate-800 bg-slate-900 p-10 text-center text-slate-400">No products match your search.</div>}
 
-      {activeTab === 'calculator' && (
-        <section className="section">
-          <div className="section-heading"><div><p className="eyebrow">ESTIMATE YOUR UNIT ECONOMICS</p><h2>Profit & ROI calculator</h2><p className="muted">Enter your own amounts. All calculator values are in USD.</p></div></div>
-          <div className="calculator-layout">
-            <div className="form-card">
-              <h3>Product costs and price</h3>
-              <label>Supplier product cost (USD)<input type="number" min="0" step="0.01" value={supplierCost} onChange={(e) => setSupplierCost(e.target.value)} /></label>
-              <label>Shipping cost per item (USD)<input type="number" min="0" step="0.01" value={shippingCost} onChange={(e) => setShippingCost(e.target.value)} /></label>
-              <label>Other costs per item (USD)<input type="number" min="0" step="0.01" value={otherCosts} onChange={(e) => setOtherCosts(e.target.value)} /></label>
-              <label>Selling price (USD)<input type="number" min="0" step="0.01" value={sellingPrice} onChange={(e) => setSellingPrice(e.target.value)} /></label>
-              <label>Payment/platform fee (%)<input type="number" min="0" max="99" step="0.1" value={feePercent} onChange={(e) => setFeePercent(e.target.value)} /></label>
-              <label>Advertising cost per sale (USD)<input type="number" min="0" step="0.01" value={adCost} onChange={(e) => setAdCost(e.target.value)} /></label>
-              <p className="field-note">Fee percentage is capped at 99% for calculation safety. Enter zero if you want to exclude a cost. Organic products with unverified supplier costs start at zero; enter a confirmed supplier quote before using the estimate.</p>
-            </div>
-            <div className="results-card">
-              <p className="eyebrow">ESTIMATED RESULTS</p>
-              <div className="profit-highlight"><span>Estimated profit per sale</span><strong className={profit >= 0 ? 'positive' : 'negative'}>{money(profit)}</strong></div>
-              <div className="result-line"><span>Total estimated cost</span><strong>{money(totalCost)}</strong></div>
-              <div className="result-line"><span>Payment/platform fee</span><strong>{money(processingFee)}</strong></div>
-              <div className="result-line"><span>Profit margin</span><strong>{margin.toFixed(1)}%</strong></div>
-              <div className="result-line"><span>Estimated ROI</span><strong>{roi.toFixed(1)}%</strong></div>
-              <div className="result-line"><span>Break-even selling price</span><strong>{money(breakEvenPrice)}</strong></div>
-              <div className="result-line"><span>Maximum ad cost before break-even</span><strong>{money(maxAdCost)}</strong></div>
-              <div className="notice">Estimates only. Results exclude taxes, customs duties, refunds, chargebacks, subscriptions and other costs unless entered above. Actual platform/payment fees vary. A positive estimate does not guarantee a sale or profit.</div>
+        <section className="mt-10 rounded-2xl border border-slate-800 bg-slate-900 p-5">
+          <h2 className="text-xl font-bold">Selling price calculator</h2>
+          <p className="mt-1 text-sm text-slate-400">A simple test calculator. This is not a profit guarantee and excludes shipping, fees, duties and taxes.</p>
+          <div className="mt-4 grid gap-4 sm:grid-cols-3 sm:items-end">
+            <label className="text-sm text-slate-300">Example product cost (USD)
+              <input type="number" min="0" step="0.01" value={cost} onChange={(e) => setCost(e.target.value)} className="mt-2 w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5" />
+            </label>
+            <label className="text-sm text-slate-300">Target gross margin (%)
+              <input type="number" min="0" max="99" value={margin} onChange={(e) => setMargin(e.target.value)} className="mt-2 w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5" />
+            </label>
+            <div className="rounded-xl bg-slate-950 p-3">
+              <div className="text-xs text-slate-500">Suggested test selling price</div>
+              <div className="text-2xl font-bold text-cyan-300">{sellingPrice ? money(sellingPrice) : '—'}</div>
             </div>
           </div>
         </section>
-      )}
 
-      {activeTab === 'suppliers' && (
-        <section className="section">
-          <div className="section-heading"><div><p className="eyebrow">SOURCING DIRECTORY</p><h2>Supplier marketplaces</h2><p className="muted">Open a marketplace to research products, shipping and supplier terms.</p></div></div>
-          <div className="supplier-grid">
-            {[
-              { name: 'AliExpress', detail: 'Marketplace with many small-quantity product listings.', url: 'https://www.aliexpress.com/' },
-              { name: 'Alibaba', detail: 'Marketplace commonly used to explore manufacturers and bulk sourcing.', url: 'https://www.alibaba.com/' },
-              { name: 'CJdropshipping', detail: 'Dropshipping sourcing and fulfilment service.', url: 'https://www.cjdropshipping.com/' },
-              { name: 'DSers', detail: 'Tool for managing AliExpress dropshipping workflows.', url: 'https://www.dsers.com/' },
-            ].map((s) => <article className="supplier-card" key={s.name}><div className="supplier-icon">{s.name.slice(0, 1)}</div><h3>{s.name}</h3><p className="muted">{s.detail}</p><a className="button button-primary link-button" href={s.url} target="_blank" rel="noreferrer">Visit website ↗</a></article>)}
+        <footer className="mt-10 border-t border-slate-800 py-6 text-center text-xs text-slate-500">
+          MERQVISTA © 2026 · Test catalogue · USD · Supplier and product verification is ongoing.
+        </footer>
+      </div>
+
+      {selected && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4" onClick={() => setSelected(null)}>
+          <div role="dialog" aria-modal="true" aria-label={`${selected.name} details`} className="max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-2xl border border-slate-700 bg-slate-900 p-5" onClick={(e) => e.stopPropagation()}>
+            <div className="flex items-start justify-between gap-3">
+              <div><div className="text-xs uppercase tracking-widest text-cyan-300">{selected.category}</div><h2 className="mt-1 text-2xl font-bold">{selected.name}</h2></div>
+              <button onClick={() => setSelected(null)} className="rounded-lg bg-slate-800 px-3 py-1.5">Close</button>
+            </div>
+            <img src={selected.image} alt={`Illustrative image for ${selected.name}`} className="mt-4 h-56 w-full rounded-xl object-cover" />
+            <p className="mt-4 text-sm text-slate-300">{selected.description}</p>
+            <div className="mt-4 rounded-xl bg-slate-950 p-4">
+              <div className="text-xs text-slate-500">USD demo / reference price</div>
+              <div className="text-2xl font-bold">{money(selected.demoPrice)}</div>
+              <div className="mt-2 text-sm text-slate-400">Supplier: {selected.supplier}</div>
+              <div className="mt-2 text-sm text-amber-300">{selected.notes}</div>
+            </div>
+            <p className="mt-4 text-xs text-slate-500">Image is illustrative and may not depict the exact model or SKU. Do not treat demo prices as confirmed wholesale costs.</p>
           </div>
-          <p className="notice">These are marketplace/service links, not verified suppliers for the sample products. Check seller reviews, product quality, delivery times, return policies and total landed cost before making any purchase. The Organic products currently link to manufacturer product pages; a dropshipping arrangement and shipping cost have not been confirmed.</p>
-        </section>
+        </div>
       )}
-
-      <footer className="footer">
-        <strong>ProductScope</strong><span>Research workspace · Sample data mode</span>
-        <small>ProductScope © 2026. Scores and prices in the demo catalogue are illustrative and are not market research findings.</small>
-      </footer>
     </main>
   );
 }
